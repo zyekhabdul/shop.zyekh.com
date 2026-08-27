@@ -185,6 +185,16 @@ CLI akan generate verification code + URL. User buka URL, masukkan code, login.
 2. Template khusus `templates/product.landing.json` untuk ad-traffic landing page (minimalist header, instant Buy Box, escrow shield, direct checkout, dan link halus ke seluruh katalog marketplace).
 3. DILARANG menggunakan JS/URL redirects terpisah demi menjaga Core Web Vitals, SEO, dan integritas tracking piksel/cart session.
 
+### KF-015: Sovereign Standalone Architecture & Data Sanitization Gate
+**Tanggal**: 2026-08-27
+**Konteks**: Model bisnis fokus pada akun AI dan produk digital pasar lokal Indonesia. Ketergantungan Shopify SaaS ($39/bln) membebani biaya dan menciptakan friksi checkout fisik yang tidak relevan.
+**Keputusan**:
+1. Mengubah `shop.zyekh.com` menjadi Sovereign Standalone Web App mandiri (Node.js 22 LTS, Vanilla HTML5/CSS3/ES6+, Dokploy container port 3002).
+2. Backend terintegrasi langsung ke `zyekh-ai-core` di port 3000 (`/api/store/*`).
+3. Seluruh tema Liquid 2.0 dibekukan di branch `backup-shopify-liquid-theme`, dan token `.shopify_env` dicadangkan ke `/home/fuckadmin/.vault_backup/shopify/` (0600).
+4. **Data Sanitization Gate**: Server proxy wajib memfilter `admin_metadata`, `modal_price`, `profit`, dan identitas supplier agar tidak pernah bocor ke client browser.
+
+
 
 ---
 
