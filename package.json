@@ -1,0 +1,20 @@
+{
+  "name": "shop-zyekh-com",
+  "version": "1.0.0",
+  "description": "Sovereign Standalone Digital Commerce Storefront for Zyekh Ecosystem",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --check server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "private": true
+}

@@ -1,0 +1,8 @@
+node_modules
+.git
+.github
+.agents
+.shopify_env*
+*.log
+*.tmp
+__pycache__
