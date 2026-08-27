@@ -36,7 +36,7 @@ function initTheme() {
 function updateThemeButton(theme) {
   const btn = document.getElementById('themeToggleBtn');
   if (btn) {
-    btn.innerHTML = theme === 'dark' ? '<span>☀️ Light</span>' : '<span>🌙 Dark</span>';
+    btn.innerHTML = theme === 'dark' ? '<span class="theme-label">Mode: Terang</span>' : '<span class="theme-label">Mode: Gelap</span>';
   }
 }
 
